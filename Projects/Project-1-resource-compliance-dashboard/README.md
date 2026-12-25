@@ -1,7 +1,7 @@
 # AWS Resource Inventory and Compliance Dashboard
 
 ## 1. Overview and architecture
-~~mermaid
+```mermaid
 flowchart LR
   U[Browser: my IP only] -->|80 to 301, 443| D[cc-project1-dashboard: Nginx + cron]
   subgraph VPC 10.20.0.0/16, public subnet 10.20.1.0/24
@@ -12,7 +12,7 @@ flowchart LR
   A[Control VM: Terraform + Ansible] -->|SSH 22| D
   A -->|SSH 22| M1
   A -->|SSH 22| M2
-~~
+```
 
 ## 2. Prerequisites and deployment
 Ubuntu with Terraform, AWS CLI, Ansible, boto3 and jq; run `aws configure`, then `./deploy.sh`. Import `~/.cc-certs/ca.crt` into the client trust store.
