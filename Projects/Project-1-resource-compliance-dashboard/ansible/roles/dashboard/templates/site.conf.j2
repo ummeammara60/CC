@@ -1,0 +1,13 @@
+server {
+    listen 80 default_server;
+    return 301 https://{{ public_ip_address }}$request_uri;
+}
+server {
+    listen 443 ssl default_server;
+    ssl_certificate     /etc/nginx/cc/server.crt;
+    ssl_certificate_key /etc/nginx/cc/server.key;
+    root /var/www/cc;
+    index inventory.html;
+    location = /status.json { add_header Cache-Control "no-store"; }
+    location = /health { return 200 "OK dashboard\n"; }
+}

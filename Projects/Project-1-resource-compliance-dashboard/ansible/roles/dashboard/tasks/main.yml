@@ -1,0 +1,23 @@
+- apt: {name: [nginx, jq, curl, cron], update_cache: true, cache_valid_time: 3600}
+- command: snap install aws-cli --classic
+  args: {creates: /snap/bin/aws}
+- file: {path: "{{ item }}", state: directory, mode: "0755"}
+  loop: [/var/www/cc, /opt/cc/reports, /etc/nginx/cc]
+- copy: {src: "{{ playbook_dir }}/../dashboard/{{ item }}", dest: "/var/www/cc/{{ item }}", mode: "0644"}
+  loop: [inventory.html, compliance.html, style.css, app.js]
+- copy: {src: "{{ playbook_dir }}/../scripts/{{ item }}", dest: "/opt/cc/{{ item }}", mode: "0755"}
+  loop: [collect-inventory.sh, check-compliance.sh]
+- copy: {src: "~/.cc-certs/{{ item }}", dest: "/etc/nginx/cc/{{ item }}", mode: "0600"}
+  loop: [server.crt, server.key]
+  notify: reload nginx
+- template: {src: site.conf.j2, dest: /etc/nginx/sites-available/default, mode: "0644"}
+  notify: reload nginx
+- service: {name: nginx, state: started, enabled: true}
+- meta: flush_handlers
+- cron:
+    name: cc inventory
+    job: "/opt/cc/collect-inventory.sh >/var/log/cc-collect.log 2>&1"
+- command: /opt/cc/collect-inventory.sh
+  register: scan
+  changed_when: false
+  failed_when: scan.rc > 1
