@@ -1,0 +1,13 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.pem
+*.key
+*.crt
+.aws/
+.env
+__pycache__/
+tfplan
+reports/*
+!reports/.gitkeep
