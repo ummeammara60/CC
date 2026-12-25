@@ -4,7 +4,7 @@
 ```mermaid
 flowchart LR
   U[Browser: my IP only] -->|80 to 301, 443| D[cc-project1-dashboard: Nginx + cron]
-  subgraph VPC 10.20.0.0/16, public subnet 10.20.1.0/24
+  subgraph VPC["VPC 10.20.0.0/16, public subnet 10.20.1.0/24"]
     D -->|HTTP 80 health| M1[managed-1]
     D -->|HTTP 80 health| M2[managed-2]
   end
