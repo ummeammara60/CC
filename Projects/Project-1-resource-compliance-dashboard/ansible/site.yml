@@ -1,0 +1,12 @@
+- hosts: all
+  gather_facts: false
+  tasks:
+    - wait_for_connection: {timeout: 300}
+    - raw: cloud-init status --wait || true
+      changed_when: false
+- hosts: role_managed
+  become: true
+  roles: [baseline]
+- hosts: role_dashboard
+  become: true
+  roles: [dashboard]

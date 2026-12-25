@@ -1,0 +1,11 @@
+body{margin:0;font-family:"Trebuchet MS",sans-serif;color:#2d1b4e;background:linear-gradient(135deg,#ffe3f1,#e4e0ff,#d9f6ff);min-height:100vh}
+header{background:linear-gradient(90deg,#ff5fa2,#8b5cf6,#22b8cf);color:#fff;padding:20px 6vw}
+h1{margin:0 0 12px}
+nav a{color:#fff;margin-right:10px;padding:6px 16px;border:2px solid #fff;border-radius:99px;text-decoration:none}
+main{padding:20px 6vw}
+#rows{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+article{background:#fff;border-radius:20px;padding:18px;border-top:12px solid #10b981;overflow-wrap:anywhere}
+article.FAIL{border-color:#f43f5e;background:#fff0f3}
+b.badge{float:right;color:#fff;background:#10b981;padding:4px 14px;border-radius:99px}
+.FAIL b.badge{background:#f43f5e}
+#warn{background:#ffe08a;padding:12px;border-radius:12px}
