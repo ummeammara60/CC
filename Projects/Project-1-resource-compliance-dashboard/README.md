@@ -36,3 +36,8 @@ IP changed: run `./deploy.sh`. Collector log: /var/log/cc-collect.log. Nginx: `s
 
 ## 8. Cost and cleanup
 Run `./deploy.sh destroy`, then verify with AWS CLI.
+
+## Team
+- Umme Ammara Chaudhary (FA24B1-SE-060)
+- Sara Ajmal (FA24B1-SE-030)
+- Tayyaba Noor (FA24B1-SE-068)
