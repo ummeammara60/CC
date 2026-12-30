@@ -20,7 +20,7 @@ resource "aws_key_pair" "this" {
 module "network" {
   source  = "./modules/network"
   project = var.project
-  my_cidr = "${var.my_ip}/32"
+  my_cidr = "${local.my_ip}/32"
   tags    = local.tags
 }
 

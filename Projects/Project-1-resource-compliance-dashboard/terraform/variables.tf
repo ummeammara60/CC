@@ -32,7 +32,8 @@ variable "managed_count" {
 }
 
 variable "my_ip" {
-  type = string
+  type    = string
+  default = ""
 }
 
 variable "public_key_path" {
